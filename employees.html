@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employees</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar navbar-dark sticky-top shadow-sm p-3" style="background-color:#2C3E50;">
+        <div class="container">
+            <a class="navbar-brand fw-bold">Employee CRM</a>
+            <div>
+                <a href="Dashboard.html" class="text-white mr-3">Dashboard</a>
+                <a href="Employees.html" class="text-white mr-3">Employees</a>
+                <a href="Assessment.html" class="text-white mr-3">Assessment</a>
+                <a href="Profile.html" class="text-white">Profile</a>
+            </div>
+        </div>
+    </nav>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb m-3">
+            <li class="breadcrumb-item"><a href="Dashboard.html">Dashboard</a></li>
+            <li class="breadcrumb-item active">Employees</li>
+        </ol>
+    </nav>
+</header>
+
+<main class="container mt-4">
+    <h3>Employees</h3>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <input type="text" id="employeeSearch" class="form-control w-50" placeholder="Search employees by name...">
+        <button class="btn btn-primary ml-2" id="addEmployeeBtn">
+            <i class="bi bi-plus-circle"></i> Add Employee
+        </button>
+    </div>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered table-hover align-middle shadow-sm rounded bg-white">
+            <thead class="thead-dark text-center">
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Department</th>
+                    <th scope="col">Role</th>
+                    <th scope="col">Clients</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Profile</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+        </table>
+    </div>
+</main>
+
+<!-- Add Employee Modal -->
+<div class="modal fade" id="addEmployeeModal" tabindex="-1" role="dialog" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title" id="addEmployeeModalLabel">Add New Employee</h5>
+        <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addEmployeeForm">
+          <div class="form-group">
+            <label for="empId">Employee ID</label>
+            <input type="number" class="form-control" id="empId" required>
+          </div>
+          <div class="form-group">
+            <label for="empName">Employee Name</label>
+            <input type="text" class="form-control" id="empName" required>
+          </div>
+          <div class="form-group">
+            <label for="empDept">Department</label>
+            <input type="text" class="form-control" id="empDept" required>
+          </div>
+          <div class="form-group">
+            <label for="empRole">Role</label>
+            <input type="text" class="form-control" id="empRole" required>
+          </div>
+          <div class="form-group">
+            <label for="empClients">Clients (comma separated)</label>
+            <input type="text" class="form-control" id="empClients">
+          </div>
+          <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="empActive">
+            <label class="form-check-label" for="empActive">Active</label>
+          </div>
+          <button type="submit" class="btn btn-success btn-block">Save Employee</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal fade" id="profileModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg" role="document">
+      <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+              <h5 class="modal-title" id="profileName"></h5>
+              <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+          </div>
+          <div class="modal-body">
+              <p><strong>ID:</strong> <span id="profileId"></span></p>
+              <p><strong>Department:</strong> <span id="profileDept"></span></p>
+              <p><strong>Role:</strong> <span id="profileRole"></span></p>
+              <p><strong>Clients:</strong> <span id="profileClients"></span></p>
+              <p><strong>Status:</strong> <span id="profileStatus"></span></p>
+              <p><strong>Performance:</strong></p>
+              <div class="progress mb-3">
+                  <div id="profilePerformanceBar" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+              </div>
+              <button id="takeAssessmentBtn" class="btn btn-primary">Take Assessment</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<footer class="text-white text-center py-3 mt-5 shadow-sm" style="background-color:#2C3E50;">
+    &copy; 2026 Employee CRM System | 
+    <a href="#" class="text-white">Privacy</a> | 
+    <a href="#" class="text-white">Terms</a>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/employees.js"></script>
+</body>
+</html>
